@@ -1,0 +1,9 @@
+{
+  "name": "zeta-memory-bridge-netlify",
+  "version": "1.7.3",
+  "private": true,
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "check": "node --check site/assets/core.js && node --check site/assets/vault.js && node --check site/assets/bridge.js && node --check site/run.js && node --check netlify/functions/llm.js && node --check netlify/functions/health.js && node --test tests/*.test.cjs"
+  }
+}

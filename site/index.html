@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="제타 답변을 검수하고 같은 채팅방의 기억과 여러 프로필 조각을 함께 이어 주는 공용 도구">
+  <meta name="robots" content="index,follow">
+  <title>제타 메모리 브리지 · 완전 쉬운 사용법</title>
+  <style>
+    :root{--bg:#f4f2ec;--paper:#fffdf8;--ink:#152019;--muted:#647068;--green:#225f43;--deep:#173b2c;--mint:#dfeee4;--line:#d9ddd7;--warn:#8a4b2d;--warn-bg:#fff2e9;--ok:#17613f;--shadow:0 20px 60px rgba(25,48,35,.11)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 84% 0,#dcece1 0,transparent 34rem),var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all}.wrap{width:min(960px,calc(100% - 28px));margin:auto;padding:22px 0 80px}.top{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 20px}.brand{display:flex;align-items:center;gap:10px;font-weight:900}.logo{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--deep);color:#fff}.version{font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--green);background:#e4eee7;padding:7px 10px;border-radius:999px}.hero{padding:clamp(26px,6vw,62px);border-radius:32px;background:linear-gradient(145deg,#153528,#28684a);color:#fff;box-shadow:var(--shadow)}.eyebrow{font-size:11px;font-weight:900;letter-spacing:.14em;opacity:.72}.hero h1{font-size:clamp(35px,7vw,66px);line-height:1.03;letter-spacing:-.055em;margin:14px 0 22px}.hero p{max-width:710px;margin:0;font-size:clamp(15px,2.3vw,19px);line-height:1.8;color:#dcebe1}.hero strong{color:#fff}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.button{appearance:none;border:0;border-radius:15px;padding:15px 18px;font-weight:900;font-size:15px;cursor:pointer;text-decoration:none;text-align:center}.button.primary{background:#fff;color:var(--deep)}.button.secondary{background:#ffffff18;color:#fff;border:1px solid #ffffff42}.copy-status{min-height:22px;margin-top:11px;font-size:13px;font-weight:800;color:#d8f3e3}.health{margin-top:18px;padding:13px 15px;border-radius:14px;background:#ffffff12;border:1px solid #ffffff25;font-size:13px;font-weight:800;color:#e1eee6}.nav{position:sticky;top:8px;z-index:3;display:flex;gap:7px;overflow-x:auto;margin:14px 0;padding:9px;background:#fffdf8e8;border:1px solid var(--line);border-radius:17px;backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(30,50,39,.07)}.nav a{flex:none;color:var(--green);font-size:12px;font-weight:900;text-decoration:none;padding:8px 10px;border-radius:10px;background:#edf3ef}.card{margin-top:14px;padding:clamp(20px,4vw,34px);border:1px solid var(--line);border-radius:24px;background:var(--paper)}.card h2{margin:0 0 12px;font-size:clamp(22px,4vw,31px);letter-spacing:-.035em}.card h3{margin:25px 0 8px;font-size:18px}.card p,.card li{font-size:15px;line-height:1.82;color:var(--muted)}.card b,.card strong{color:var(--ink)}.lead{font-size:17px!important;color:#334239!important}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.quick div{padding:18px;border-radius:17px;background:#eef3ef}.quick span{display:block;font-size:11px;font-weight:900;color:var(--green);margin-bottom:8px}.quick b{font-size:15px;line-height:1.5}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0}.flow div{position:relative;padding:18px 12px;border-radius:16px;background:#edf3ef;text-align:center;font-size:13px;font-weight:900;line-height:1.45}.flow div:not(:last-child):after{content:"→";position:absolute;right:-9px;top:50%;transform:translateY(-50%);z-index:1;color:var(--green)}.steps{counter-reset:step;list-style:none;padding:0;margin:18px 0}.steps>li{position:relative;padding:0 0 22px 48px}.steps>li:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-weight:900}.steps>li p{margin:4px 0}.note,.warning,.success{padding:15px 16px;border-radius:15px;margin:14px 0;font-size:14px;line-height:1.75}.note{background:#edf3ef;color:#405048}.warning{background:var(--warn-bg);color:var(--warn)}.success{background:#e4f3e9;color:var(--ok)}.codebox{width:100%;height:116px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#f3f4f1;color:#34423a;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}.feature{padding:18px;border:1px solid var(--line);border-radius:17px;background:#fff}.feature h3{margin:0 0 7px;font-size:16px}.feature p{margin:0;font-size:14px}.compare{width:100%;border-collapse:collapse;margin-top:15px;font-size:14px}.compare th,.compare td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.6}.compare th{color:var(--green);font-size:12px}.compare td{color:var(--muted)}details{margin-top:9px;border:1px solid var(--line);border-radius:15px;background:#fff}summary{cursor:pointer;padding:16px;font-size:15px;font-weight:900;color:var(--ink)}details>div{padding:0 16px 16px}details p{margin:5px 0}.mini{font-size:12px!important}.links{display:flex;gap:8px;flex-wrap:wrap}.links a{padding:9px 11px;border-radius:999px;background:#e9f0eb;color:var(--green);font-size:12px;font-weight:900;text-decoration:none}footer{padding:30px 8px 0;text-align:center;color:var(--muted);font-size:11px;line-height:1.7}@media(max-width:760px){.wrap{padding-top:12px}.hero{border-radius:24px}.nav{top:4px}.quick,.feature-grid{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow div:not(:last-child):after{content:"↓";right:auto;left:50%;top:auto;bottom:-14px;transform:translateX(-50%)}.compare{font-size:12px}.compare th,.compare td{padding:10px 7px}.button{width:100%}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top"><div class="brand"><span class="logo">Z</span>제타 메모리 브리지</div><span class="version">NETLIFY · v1.7.3</span></header>
+
+    <section class="hero">
+      <div class="eyebrow">ROOM-SCOPED MEMORY · MULTI-PROFILE CONTEXT</div>
+      <h1>제타 답변을 고치고<br>기억까지 이어 주는 도구</h1>
+      <p>어려워 보이지만 사용법은 단순합니다. <strong>북마클릿을 한 번 실행하면</strong> 제타 답변이 나온 뒤 캐릭터 설정·페르소나·로어북·최근 기억을 확인하고, 필요한 부분만 고쳐 제타 화면에 다시 저장합니다.</p>
+      <div class="hero-actions"><button id="copy" class="button primary">① 북마클릿 코드 복사</button><button id="show" class="button secondary">코드 직접 보기</button></div>
+      <div id="copyStatus" class="copy-status"></div>
+      <textarea id="bookmarklet" class="codebox" hidden readonly aria-label="북마클릿 코드"></textarea>
+      <div id="health" class="health">답변 검수용 중계 함수 확인 중…</div>
+    </section>
+
+    <nav class="nav" aria-label="페이지 바로가기"><a href="#very-easy">30초 요약</a><a href="#deploy">배포</a><a href="#install">설치</a><a href="#first">처음 설정</a><a href="#daily">평소 사용</a><a href="#how">작동 원리</a><a href="#trouble">오류 해결</a></nav>
+
+    <section id="very-easy" class="card">
+      <h2>정말 쉽게 한 줄로 설명하면</h2>
+      <p class="lead"><b>제타가 답변함 → 이 도구가 설정과 기억을 읽고 검사함 → 이상한 부분만 고침 → 리롤 중에는 후보로만 보관함 → 사용자가 다음 메시지를 보낼 때 선택한 답변 하나만 기억에 확정함.</b></p>
+      <div class="quick"><div><span>처음 한 번</span><b>API 키와 함께 적용할 프로필 조각을 설정</b></div><div><span>채팅할 때</span><b>제타 방에서 북마클릿을 실행</b></div><div><span>그 다음</span><b>평소처럼 제타에서 대화</b></div></div>
+      <p class="note"><b>이 도구가 유저의 대사나 행동을 대신 쓰는 것은 아닙니다.</b> 제타가 만든 캐릭터 답변만 검수합니다.</p>
+    </section>
+
+    <section id="deploy" class="card">
+      <h2>ZIP을 받은 사람이 Netlify에 배포하는 방법</h2>
+      <p class="lead">답변 검수에는 <b>Netlify Functions</b>가 필요합니다. 그래서 단순 드래그앤드롭보다 아래의 <b>GitHub 가져오기 방식</b>이 가장 확실합니다.</p>
+      <ol class="steps">
+        <li><b>ZIP 압축을 풉니다.</b><p>압축을 풀면 <code>site</code>, <code>netlify</code>, <code>netlify.toml</code> 등이 보입니다.</p></li>
+        <li><b>GitHub에서 새 저장소를 하나 만듭니다.</b><p>공개/비공개 중 원하는 것을 고릅니다. API 키는 ZIP에 없으므로 저장소에 노출되는 키도 없습니다.</p></li>
+        <li><b>압축을 푼 파일을 GitHub 저장소에 전부 올립니다.</b><p>바깥 폴더 하나만 올리지 말고, <code>netlify.toml</code>이 저장소 첫 화면에 보이게 올리면 됩니다.</p></li>
+        <li><b>Netlify → Add new project → Import an existing project를 누릅니다.</b><p>GitHub를 선택하고 방금 만든 저장소를 고릅니다.</p></li>
+        <li><b>설정은 그대로 두고 Deploy를 누릅니다.</b><p><code>netlify.toml</code>이 게시 폴더와 Functions 위치를 자동으로 알려 줍니다.</p></li>
+        <li><b>배포된 주소를 엽니다.</b><p>맨 위에 <b>“중계 함수 정상”</b>이 보이면 완전히 끝난 것입니다.</p></li>
+      </ol>
+      <p class="warning"><b>중요:</b> Netlify Drop에 정적 폴더만 드래그하면 첫 화면은 보이더라도 답변 검수 함수가 빠질 수 있습니다. 화면만 뜨고 “중계 함수 없음(404)”이 나오면 위의 GitHub 가져오기 방식으로 다시 배포하세요.</p>
+      <p class="success">정상 배포 기준: 첫 화면이 열림 + 상단에 “중계 함수 정상 · v1.7.3” 표시 + 제타에서 설정창이 열림.</p>
+    </section>
+
+    <section id="install" class="card">
+      <h2>아이폰 Safari에 북마클릿 설치하기</h2>
+      <p class="lead">처음 한 번만 하면 됩니다. 북마클릿은 “제타에서 이 도구를 켜는 버튼”이라고 생각하면 쉽습니다.</p>
+      <ol class="steps">
+        <li>이 페이지 맨 위의 <b>북마클릿 코드 복사</b>를 누릅니다.</li>
+        <li>Safari 아래쪽의 <b>공유 버튼</b>을 누르고 <b>책갈피 추가</b>를 누릅니다.</li>
+        <li>이름을 <b>제타 자동 기억</b>처럼 알아보기 쉽게 정해 저장합니다.</li>
+        <li>Safari의 책갈피 목록을 열고 <b>편집</b>을 누릅니다.</li>
+        <li>방금 만든 책갈피를 누른 뒤 기존 주소를 전부 지웁니다.</li>
+        <li>복사해 둔 <code>javascript:...</code> 코드를 주소 칸에 붙여 넣고 저장합니다.</li>
+        <li>이제 <b>제타 채팅방</b>을 열고 그 책갈피를 누르면 설정창이 나타납니다.</li>
+      </ol>
+      <p class="note">주소 검색창에 코드를 직접 붙이는 것이 아닙니다. 반드시 <b>책갈피의 주소를 편집</b>해 넣어야 합니다.</p>
+      <h3>안드로이드·PC는?</h3>
+      <p>Chrome 등에서도 새 북마크를 만들고 주소에 같은 코드를 넣으면 됩니다. 모바일 브라우저에 따라 주소의 <code>javascript:</code> 부분을 지우는 경우가 있으니 저장 후 앞부분이 남아 있는지 확인하세요.</p>
+    </section>
+
+    <section id="first" class="card">
+      <h2>처음 실행했을 때 설정하는 방법</h2>
+      <ol class="steps">
+        <li><b>API 프리셋 이름을 정합니다.</b><p>예: “내 Gemini”, “저렴한 API”, “고급 검수용”. 여러 개 만들어 둘 수 있습니다.</p></li>
+        <li><b>AI 제공사·API 키·모델 이름을 입력합니다.</b><p>ZIP 안에는 실제 키가 없습니다. 반드시 사용자가 발급받은 자기 키를 넣어야 합니다.</p></li>
+        <li><b>API 연결 테스트</b>를 눌러 “연결 성공”을 확인합니다.</li>
+        <li><b>여러 프로필 조각을 고릅니다.</b><p>500자 한도 때문에 같은 유저 설정을 여러 프로필로 나눴다면 모두 체크합니다. 현재 연 프로필은 새 조각으로 등록되고, 같은 채팅방에서 체크한 조각들은 함께 검수 문맥에 들어갑니다.</p></li>
+        <li><b>로어북을 고릅니다.</b><p>없으면 0개도 괜찮고, 최대 5개까지 선택할 수 있습니다. 전체 복사본은 휴대폰에 보존하고, 답변 검수에는 현재 문맥에서 명시 키워드가 실제로 맞은 항목만 원문으로 넣습니다.</p></li>
+        <li><b>캐릭터 프롬프트가 자동 수집되는지 확인합니다.</b><p>자동으로 못 읽었을 때만 “캐릭터 프롬프트 보충” 칸에 직접 붙여 넣습니다.</p></li>
+        <li><b>장기기억·빠른 출력·2차 검증</b>을 선택하고 저장합니다.<p>설정 아래의 <b>마지막 실제 삽입 내역</b>에서 프로필 조각 수, 로어북 항목 수, 실제 글자·예상 토큰, 누락 여부를 확인할 수 있습니다.</p></li>
+      </ol>
+      <p class="warning"><b>API 키가 뭔지 모르겠다면:</b> Gemini/OpenAI/Claude 같은 AI 제공사에서 발급받는 개인용 비밀문자입니다. 다른 사람의 키를 쓰거나 공개 게시판에 올리면 안 됩니다.</p>
+    </section>
+
+    <section id="daily" class="card">
+      <h2>평소에는 이렇게만 쓰면 됩니다</h2>
+      <ol class="steps">
+        <li>제타에서 사용할 채팅방을 엽니다.</li>
+        <li>Safari 책갈피의 <b>제타 자동 기억</b>을 한 번 누릅니다.</li>
+        <li>설정창이 뜨면 저장하고 닫습니다. 이미 설정한 방이면 뒤에서 자동으로 준비됩니다.</li>
+        <li>평소처럼 메시지를 보냅니다.</li>
+        <li>제타 답변이 나온 뒤 잠시 기다리면 검수된 최종 답변으로 교체됩니다.</li>
+        <li>리롤을 여러 번 해도 괜찮습니다. 원하는 답변을 화면에 골라 둔 뒤 다음 메시지를 보내면 그 답변 하나만 기억에 확정됩니다.</li>
+      </ol>
+      <p class="note"><b>새로고침하거나 탭을 완전히 닫았다가 다시 열면 북마클릿을 다시 한 번 누르세요.</b> 저장된 프로필·기억·API 설정은 사라지지 않습니다.</p>
+    </section>
+
+    <section id="how" class="card">
+      <h2>정확히 어떤 원리로 작동하나요?</h2>
+      <div class="flow"><div>① 제타 원본 답변</div><div>② 설정·기억 수집</div><div>③ 1차 교정</div><div>④ 위험 시 2차 검증·후보 보관</div><div>⑤ 다음 메시지에서 선택본 확정</div></div>
+      <h3>1. 제타가 먼저 원본 답변을 만듭니다</h3>
+      <p>이 도구가 제타의 답변 생성을 대신하는 것이 아닙니다. 제타 답변이 완성된 다음 그 답변을 검수 대상으로 잡습니다.</p>
+      <h3>2. 고정 자료와 현재 장면 자료를 나눠 넣습니다</h3>
+      <p><b>절대 규칙 → 캐릭터 프롬프트 전체 → 선택한 유저 프로필 조각 → 고정 크기 장기기억 → 최근 확정 원문 30턴 → 이번 메시지와 제타 원본</b>을 기본 문맥으로 넣습니다. 로어북 전체 복사본은 휴대폰에 보존하고, API에는 이번 문맥에서 명시 키워드가 실제로 맞은 항목만 원문으로 추가합니다.</p>
+      <h3>3. 충돌하면 아무 규칙이나 섞지 않습니다</h3>
+      <p>유저 행동 탈취 금지와 숨은 설정 비노출이 가장 위입니다. 그다음 캐릭터 정체성, 로어북 사실, 현재 프로필 조각, 함께 선택한 다른 프로필 조각, 확정 기억, 제타 원본 순서로 판단합니다. 아래 자료가 위 자료와 충돌하면 충돌 부분만 버립니다.</p>
+      <h3>4. 위험한 답변만 2차 검증합니다</h3>
+      <p>기본은 1차 교정으로 끝납니다. 캐릭터 성격·말투·호칭, 문맥·문장, 상태창·인칭·시제·따옴표·줄 배치 위험이나 수정 폭이 큰 경우에만 2차 검증합니다. 2차만 실패하면 안전한 1차 수정본을 유지합니다.</p>
+      <p>답변당 입력 예산 기본값은 <b>32,000토큰</b>이며, 실제 사용량은 캐릭터 프롬프트·최근 30턴·장기기억·발동된 로어북 크기에 따라 달라집니다.</p>
+      <h3>5. 출력 형식은 같은 채팅방의 실제 형식을 지킵니다</h3>
+      <p>상태창을 모두에게 만들거나 모두에게 없애지 않습니다. 매번 바로 위 제타 원본을 기준으로 상태창 유무·위치·제목·항목 순서, 1/2/3인칭 또는 인칭 없음, 과거·현재·혼합 시제, 따옴표 유무와 종류, 화자 이름, 별표 지문, 행동문과 대사 배치를 유지합니다.</p>
+      <h3>6. 리롤은 바로 기억으로 저장하지 않습니다</h3>
+      <p>답변과 리롤 후보는 먼저 이 휴대폰의 임시 후보 묶음에 보관됩니다. 사용자가 원하는 후보를 화면에 골라 둔 뒤 <b>다음 메시지를 보낼 때 확정</b>되며, 그 순간 선택된 답변 하나만 최근 원문과 장기기억에 들어갑니다. 나머지 후보는 버립니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>장기기억·리롤·수정·삭제는 어떻게 되나요?</h2>
+      <div class="feature-grid">
+        <article class="feature"><h3>최근 원문 30턴</h3><p>가장 최근의 확정 대화 30턴을 다음 검수에 직접 넣습니다. “턴”은 유저 메시지 1개와 캐릭터 답변 1개 묶음입니다.</p></article>
+        <article class="feature"><h3>30턴 단위 장기요약</h3><p>확정 대화가 30턴 쌓이면 사건·관계·약속·장소·감정선 등을 별도 요약으로 만듭니다. 이때 요약용 API 호출이 한 번 더 생길 수 있습니다.</p></article>
+        <article class="feature"><h3>장기기억 OFF</h3><p>꺼진 동안 새 원문과 요약을 저장하거나 다음 답변에 넣지 않습니다. 기존 기억은 삭제하지 않습니다. 다시 켜도 꺼진 기간을 억지로 이어 붙이지 않습니다.</p></article>
+        <article class="feature"><h3>리롤</h3><p>여러 리롤 답변은 확정 기억이 아니라 임시 후보로만 보관합니다. 사용자가 화면에서 원하는 답변을 고르고 다음 메시지를 보낼 때 그 하나만 확정하며, 나머지 후보는 기억에 넣지 않고 버립니다.</p></article>
+        <article class="feature"><h3>답변 수정</h3><p>수정 성공이 확인되면 임시 후보 또는 확정 기억을 새 내용으로 바꿉니다. 이미 확정된 답변을 수정했다면 그 답변을 바탕으로 생긴 이후 기억과 요약도 제거해 잘못된 내용이 남지 않게 합니다.</p></article>
+        <article class="feature"><h3>메시지 삭제</h3><p>북마클릿이 켜진 상태에서 실제 삭제 성공이 확인되면 해당 메시지와 그것을 바탕으로 만들어진 이후 기억·요약을 제거합니다.</p></article>
+        <article class="feature"><h3>원본과 현재본 비교</h3><p>설정창의 기억 화면에서 제타 최초 원본과 현재 확정본을 나란히 열어 볼 수 있습니다. 검수나 직접 수정으로 무엇이 달라졌는지 확인할 수 있습니다.</p></article>
+        <article class="feature"><h3>빠른 출력</h3><p>기본 ON입니다. 완성된 수정본을 먼저 화면에 보여 주고 저장을 확인합니다. 실패하면 원본으로 되돌립니다. OFF면 저장 확인 후 교체합니다.</p></article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>같은 채팅방에서 프로필을 바꾸면 어떻게 되나요?</h2>
+      <p class="lead"><b>같은 채팅방 ID라면 프로필을 바꿔도 기억은 끊기지 않습니다.</b> 프로필은 기억 저장칸을 가르는 기준이 아니라, 이번 검수에 함께 넣을 유저 설정 조각입니다. 제타의 “새로 하기”처럼 채팅방 ID가 바뀌면 그때 새 기억이 시작됩니다.</p>
+      <table class="compare"><thead><tr><th>항목</th><th>저장 기준</th><th>프로필 변경 시</th></tr></thead><tbody>
+        <tr><td>장기기억·최근 확정 원문</td><td>채팅방 ID</td><td>같은 방이면 그대로 이어짐</td></tr>
+        <tr><td>출력 형식·리롤 대기 후보</td><td>채팅방 ID</td><td>같은 방이면 그대로 이어짐</td></tr>
+        <tr><td>로어북 선택·수동 보충·검수 스위치</td><td>채팅방 ID</td><td>같은 방에서 공용</td></tr>
+        <tr><td>유저 프로필 텍스트</td><td>프로필 조각</td><td>방 설정에서 여러 조각을 동시에 체크 가능</td></tr>
+        <tr><td>API 프리셋 목록</td><td>이 휴대폰 브라우저</td><td>여러 개 저장 가능</td></tr>
+        <tr><td>이 방에서 사용할 API 프리셋</td><td>채팅방 ID</td><td>프로필을 바꿔도 유지</td></tr>
+      </tbody></table>
+      <p class="note">v1.3.0에서 프로필별로 갈라져 있던 기존 기록은 첫 실행 때 같은 채팅방 기록 하나로 병합하고, 원본 레코드는 복구용 격리본으로 남깁니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>어디에 무엇이 저장되나요?</h2>
+      <p>API 키·프로필·로어북 복사본·리롤 임시 후보·최근 확정 원문·장기요약은 <b>제타 페이지 출처의 휴대폰 IndexedDB</b>에 채팅방 ID별로 저장됩니다. Netlify는 검수 요청을 AI 제공사로 전달할 뿐 기억을 저장하지 않습니다.</p>
+      <p>같은 주소를 열어도 다른 휴대폰이나 다른 브라우저에서는 기억이 자동으로 공유되지 않습니다. 기기 사이에서 옮기려면 기존 기기에서 JSON을 내보내고 새 기기에서 가져와야 합니다.</p>
+      <p>내보내기 파일에서는 API 키가 자동으로 제거됩니다. 기기 교체나 Safari 데이터 삭제 전에 <b>전체 내보내기</b>로 JSON 백업을 보관하세요.</p>
+      <p class="warning">Netlify 사이트 주소를 바꾸면 브라우저는 다른 저장소로 인식합니다. 주소를 바꾸기 전 반드시 기존 사이트에서 JSON을 내보내고 새 사이트에서 불러오세요.</p>
+    </section>
+
+    <section id="trouble" class="card">
+      <h2>오류가 나면 여기부터 보세요</h2>
+      <details><summary>중계 함수 없음(404)</summary><div><p>정적 파일만 올라가고 Netlify Functions가 배포되지 않은 상태입니다. ZIP을 단순 드롭하지 말고, 위의 <b>GitHub 저장소 가져오기</b> 방식으로 다시 배포하세요.</p></div></details>
+      <details><summary>제타 인증을 아직 잡지 못했습니다</summary><div><p>제타 페이지에서 메뉴를 한 번 열거나 메시지를 한 번 보낸 뒤 북마클릿을 다시 누르세요. 그래도 안 되면 제타를 새로고침하고 다시 실행하세요.</p></div></details>
+      <details><summary>플롯 ID를 감지하지 못했습니다</summary><div><p>현재 주소가 제타 채팅방인지 확인하고, 유저 페르소나 메뉴를 한 번 열거나 메시지를 한 번 보내세요.</p></div></details>
+      <details><summary>캐릭터 프롬프트를 읽지 못했습니다</summary><div><p>잘못된 설정으로 답변을 고치지 않기 위해 자동 처리를 멈춘 것입니다. 설정창의 <b>캐릭터 프롬프트 보충</b>에 캐릭터 설정을 붙여 넣고 저장하세요.</p></div></details>
+      <details><summary>선택한 로어북 원문을 모두 불러오지 못했습니다</summary><div><p>설정창을 다시 열고 로어북을 다시 선택하세요. 삭제되었거나 접근할 수 없는 로어북이 선택되어 있지 않은지 확인하세요. 이 오류가 뜨면 일부만 몰래 넣지 않고 자동 검수를 멈추며 제타 원본을 유지합니다.</p></div></details>
+      <details><summary>로어북이 적용되지 않음</summary><div><p>로어북은 명시 키워드가 현재 유저 메시지·제타 원본·최근 30턴에 실제로 나타날 때만 발동합니다. 전체 복사본은 휴대폰에 남아 있어도 키워드가 맞지 않으면 API에는 보내지 않습니다.</p></div></details>
+      <details><summary>API 사용 한도 429</summary><div><p>캐릭터 프롬프트·최근 30턴·장기기억·발동 로어북이 크거나 요청을 빠르게 반복하면 입력 토큰과 분당 요청 한도에 걸릴 수 있습니다. 기본 2차 검증은 조건부이며, “항상”으로 바꾸면 답변 하나당 보통 두 번 호출됩니다.</p></div></details>
+      <details><summary>2차 검증 실패 경고</summary><div><p>1차 교정은 성공했지만 재검증 호출만 실패한 상태입니다. 1차 수정본은 유지됩니다. 반복되면 API 한도·모델 이름·중계 함수 로그를 확인하거나 2차 검증을 잠시 끌 수 있습니다.</p></div></details>
+      <details><summary>API 연결 실패</summary><div><p>API 키 앞뒤에 공백이 없는지, 모델 이름이 맞는지, 해당 API 계정에 잔액·한도가 남아 있는지 확인하세요. 키는 제공사마다 서로 바꿔 쓸 수 없습니다.</p></div></details>
+      <details><summary>답변은 나오는데 수정되지 않음</summary><div><p>원본이 이미 정상이라 그대로 유지됐을 수 있습니다. 또는 API 실패 시 안전하게 원본을 유지한 것입니다. 설정창의 실패 기록과 API 연결 상태를 확인하세요.</p></div></details>
+      <details><summary>새로고침 후 자동 실행이 안 됨</summary><div><p>저장 데이터는 남아 있지만 북마클릿 실행 코드는 페이지 새로고침과 함께 종료됩니다. 책갈피의 북마클릿을 다시 한 번 누르세요.</p></div></details>
+      <details><summary>마지막 답변이 확정 기억에 아직 안 보임</summary><div><p>정상일 수 있습니다. 마지막 답변은 리롤 선택이 끝날 때까지 임시 후보입니다. 원하는 답변을 화면에 둔 채 다음 유저 메시지를 보내면 그때 확정 기억으로 이동합니다.</p></div></details>
+      <details><summary>기억이 사라진 것처럼 보임</summary><div><p>같은 채팅방에서 프로필만 바꾼 경우라면 기억이 그대로 보여야 정상입니다. 다른 Netlify 주소, 다른 휴대폰·브라우저, 또는 제타의 “새로 하기”로 채팅방 ID가 달라진 것은 아닌지 확인하세요. 기억은 각 휴대폰 브라우저와 채팅방 ID별로 분리됩니다.</p></div></details>
+    </section>
+
+    <section class="card">
+      <h2>마지막 확인표</h2>
+      <ul>
+        <li>첫 화면 상단에 <b>중계 함수 정상</b>이 표시되는가?</li>
+        <li>제타 채팅방에서 북마클릿을 눌렀을 때 설정창이 열리는가?</li>
+        <li>API 연결 테스트가 성공하는가?</li>
+        <li>같은 채팅방에서 프로필을 바꿔도 최근 기억이 그대로 이어지는가?</li>
+        <li>500자 한도 때문에 나눈 여러 프로필 조각을 모두 체크했는가?</li>
+        <li>로어북을 선택했다면 선택 수·실제 읽힌 수·전체 항목 수가 맞는가?</li>
+        <li><b>마지막 실제 삽입 내역</b>에서 필수 자료 누락 없음으로 표시되는가?</li>
+        <li>답변 형식과 상태창이 원래 방 형식 그대로 유지되는가?</li>
+        <li>수정된 답변이 새로고침 뒤에도 제타에 남아 있는가?</li>
+      </ul>
+      <div class="links"><a href="/USER-GUIDE-KO.md">텍스트 사용설명서</a><a href="/NETLIFY-DEPLOY-KO.md">Netlify 배포설명서</a><a href="/PRIVACY-KO.md">개인정보·API 키 안내</a><a href="/TEST-REPORT-KO.md">검사 결과</a><a href="/api/health">중계 상태 직접 확인</a></div>
+    </section>
+
+    <footer>제타 또는 각 AI 제공사의 공식 제품이 아닌 사용자 보조 도구입니다.<br>공유용 파일에는 실제 API 키·개인 대화·캐릭터 설정이 포함되어 있지 않습니다.</footer>
+  </main>
+  <script>
+    (function(){
+      var code="javascript:(function(){var s=document.createElement('script');s.src='"+location.origin+"/run.js?t='+Date.now();(document.head||document.documentElement).appendChild(s)})()";
+      var box=document.getElementById('bookmarklet'),status=document.getElementById('copyStatus'),health=document.getElementById('health');box.value=code;
+      document.getElementById('copy').onclick=async function(){try{await navigator.clipboard.writeText(code);status.textContent='복사 완료! 이제 Safari 책갈피의 주소 칸에 붙여 넣으세요.';}catch(error){box.hidden=false;box.focus();box.select();try{document.execCommand('copy');status.textContent='복사 완료! 책갈피 주소 칸에 붙여 넣으세요.';}catch(copyError){status.textContent='자동 복사가 안 됩니다. 아래 코드를 길게 눌러 전체 복사하세요.';}}};
+      document.getElementById('show').onclick=function(){box.hidden=!box.hidden;if(!box.hidden){box.focus();box.select();}};
+      (async function(){try{var response=await fetch('/api/health?t='+Date.now(),{cache:'no-store'});var text=await response.text(),data=null;try{data=JSON.parse(text);}catch{}if(response.ok&&data&&data.ok){health.textContent='✅ 중계 함수 정상 · v'+(data.version||'1.7.3')+' · 북마클릿을 설치해도 됩니다.';}else if(response.status===404){health.textContent='❌ 중계 함수 없음(404) · 단순 드롭이 아니라 GitHub 가져오기로 다시 배포하세요.';health.style.background='#6e2f28';}else{health.textContent='⚠️ 중계 함수 점검 필요 · HTTP '+response.status;health.style.background='#6e4d28';}}catch(error){health.textContent='❌ 중계 함수 연결 실패 · '+error.message;health.style.background='#6e2f28';}})();
+    })();
+  </script>
+</body>
+</html>
